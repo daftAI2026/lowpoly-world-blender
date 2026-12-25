@@ -34,7 +34,14 @@ Build clean, editable native geometry that evaluates identically in Blender and 
 Read `references/geometry-topology.md`, `references/pbr-textures-uv.md`, or `references/gltf-export-animation.md` when resolving domain-specific mesh, material, UV, or animation challenges.
 
 ### Stage 3 — Iterative Visual Self-Review (Form & Silhouette)
-After generating the first build, inspect cold-rendered multi-angle views (hero 3/4, front, side, rear, top):
+After generating the first build, cold-render multi-angle views (hero 3/4, front, right, rear, top):
+
+```bash
+blender --background --factory-startup --disable-autoexec \
+  --python scripts/render_turntable.py -- \
+  --input /path/to/model.blend --out-dir /path/to/renders
+```
+
 - Check recognizability from silhouette alone, proportions, ground contact, color harmony, and obvious clipping or missing parts.
 - Fix structural or aesthetic flaws cleanly in the native `bpy` build script and re-export—never patch defects in post-processing or by re-importing `.glb` over the native `.blend`.
 
@@ -82,5 +89,6 @@ Load references only when needed for the task at hand:
 | `references/gltf-export-animation.md` | Khronos `gltf-validator`, static vs animated scope, removing `HOOK` modifiers, Shape Key/size budgets, sub-frame checks |
 | `references/visual-qa-rendering.md` | Cold-open multi-view rendering, alpha/backdrop edge checks, 4-way diffs, honest scope boundaries |
 | `references/packaging-privacy.md` | Clean 3-role releases, stripping EXIF/references/private paths, SHA-256 checksums, metadata hygiene |
+| `scripts/render_turntable.py` | Run via headless Blender to cold-render auto-framed multi-view PNGs from `.blend` or `.glb` |
 | `scripts/validate_glb.cjs` | Run via Node.js to validate `.glb` with `maxIssues: 0` and blocked external URIs |
 | `scripts/blender_parity_audit.py` | Run via `blender --background --factory-startup --disable-autoexec` for deterministic 5dp parity checks |

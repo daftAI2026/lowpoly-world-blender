@@ -4,6 +4,15 @@
 
 面向 **Blender（`bpy`）与 glTF 2.0（`.glb`）** 的开源 AI Agent Skill，沉淀自 [Lowpoly World](https://github.com/daftAI2026/lowpoly-world) 2,000+ 开源低多边形 3D 资产的**程序化建模、跨格式复验与纯净发布**全流程实战。
 
+![Lowpoly World 模型展示拼图](assets/showcase-grid.png)
+
+<details>
+<summary>点击查看动态预览动图</summary>
+
+![Lowpoly World 动态预览](assets/showcase-reel.gif)
+
+</details>
+
 ## 为什么做这个 Skill？
 
 市面上常见的图生 3D / 网格生成 AI 往往输出杂乱无章的三角面泥团，比例失真、拓扑难改、UV 错乱。Lowpoly World 走的是另一条路：**让 AI 在 Blender 里用 Python（`bpy`/`bmesh`）按逻辑结构与大剪影程序化造出干净、可编辑的低模**，再通过确定性的跨格式质检，确保每一组 `.blend` + `.glb` 都能直接放进 Three.js、Unity、Godot 与 Web 展厅稳定运行。
@@ -22,7 +31,8 @@ lowpoly-world-blender/
 │   ├── gltf-export-animation.md         # Khronos maxIssues:0、静态与动画边界（禁 HOOK、限形态键、子帧校验）
 │   ├── visual-qa-rendering.md           # 独立冷渲多视图、深浅背景 Alpha 复核、四路回归对比与诚实边界声明
 │   └── packaging-privacy.md             # 公开三角色交付（.blend/.glb/cover.png）、去参考图/EXIF 与 SHA-256
-├── scripts/                             # 可直接执行的确定性质检脚本
+├── scripts/                             # 可直接执行的冷渲与确定性质检脚本
+│   ├── render_turntable.py              # Blender 冷启动多视图自动构图渲染脚本（hero/front/right/rear/top）
 │   ├── validate_glb.cjs                 # Khronos gltf-validator 包装器（maxIssues: 0、禁止外链 URI）
 │   └── blender_parity_audit.py          # Blender --disable-autoexec 单遍 5 位小数双端同构审计脚本
 ├── README.md

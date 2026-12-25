@@ -77,10 +77,54 @@ Treat these as healthy low-poly targets (not rigid cliffs—let silhouette clari
 
 ---
 
-## 6. Iterative Multi-View Self-Review Loop
+## 6. Reference `bpy` Export & Grounding Snippet
+
+Use these battle-tested patterns at the end of a `bpy` build script to prevent 90% of scale, ground-contact, and Khronos glTF export defects:
+
+```python
+import bpy
+from mathutils import Vector
+
+def ground_and_apply_static_scales():
+    bpy.ops.object.select_all(action='DESELECT')
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    min_z = float('inf')
+    meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+    for o in meshes:
+        if o.scale != Vector((1.0, 1.0, 1.0)) and not o.animation_data:
+            o.select_set(True)
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+            o.select_set(False)
+        ev = o.evaluated_get(depsgraph)
+        for corner in ev.bound_box:
+            min_z = min(min_z, (ev.matrix_world @ Vector(corner)).z)
+    if min_z != float('inf') and abs(min_z) > 1e-6:
+        for o in bpy.context.scene.objects:
+            if o.parent is None:
+                o.location.z -= min_z
+
+def export_clean_glb(filepath: str, animated: bool = False):
+    bpy.ops.export_scene.gltf(
+        filepath=filepath,
+        export_format='GLB',
+        use_selection=False,
+        export_apply=not animated,
+        export_yup=True,
+        export_normals=True,
+        export_tangents=False,
+        export_materials='EXPORT',
+        export_animations=animated,
+        export_force_sampling=animated,
+    )
+```
+
+---
+
+## 7. Iterative Multi-View Self-Review Loop
 
 Build in short visual feedback cycles instead of blind one-shot scripts:
 1. Run the `bpy` build script headlessly to save `.blend` and export `.glb`.
-2. Render a quick multi-view contact sheet (front, 3/4 hero, side, rear, top) from cold-opened geometry.
+2. Render multi-angle views (`hero`, `front`, `right`, `rear`, `top`) from cold-opened geometry using `scripts/render_turntable.py`.
 3. Critique **proportion, recognizability, ground contact, silhouette read, and color balance** first—fix structural flaws before polishing tiny details.
 4. Once visually strong, advance to Khronos validation, Blender 5dp parity audit, and sanitized packaging.

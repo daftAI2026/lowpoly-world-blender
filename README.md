@@ -4,6 +4,15 @@
 
 An open-source AI Agent Skill for **building, auditing, and packaging crisp Lowpoly World-style 3D assets in Blender (`bpy`) and glTF 2.0 (`.glb`)**, distilled from creating and verifying 2,000+ open-source 3D models for [Lowpoly World](https://github.com/daftAI2026/lowpoly-world).
 
+![Lowpoly World showcase built with this workflow](assets/showcase-grid.png)
+
+<details>
+<summary>Animated showcase reel</summary>
+
+![Lowpoly World animated showcase reel](assets/showcase-reel.gif)
+
+</details>
+
 ## Why This Skill Exists
 
 Raw mesh-generation AI tools typically output unstructured triangle soup with messy topology, arbitrary scale, and broken UVs. Lowpoly World takes a different route: **AI agents author structured, silhouette-first low-poly geometry programmatically in Blender (`bpy`/`bmesh`)**, then run deterministic cross-format verification so every `.blend` and `.glb` pair is clean, lightweight, and immediately usable in Three.js, Unity, Godot, and Blender.
@@ -22,7 +31,8 @@ lowpoly-world-blender/
 │   ├── gltf-export-animation.md         # Khronos maxIssues:0, static vs animated budgets, banning HOOK, sub-frame checks
 │   ├── visual-qa-rendering.md           # Cold multi-view renders, light/dark alpha checks, 4-way diffs, honest scope claims
 │   └── packaging-privacy.md             # 3-role delivery (.blend/.glb/cover.png), EXIF/reference stripping, SHA-256
-├── scripts/                             # Deterministic CLI checks (zero prompt token overhead)
+├── scripts/                             # Deterministic CLI checks & cold renderer (zero prompt token overhead)
+│   ├── render_turntable.py              # Headless Blender multi-view cold-open renderer (hero/front/right/rear/top)
 │   ├── validate_glb.cjs                 # Khronos gltf-validator wrapper (maxIssues: 0, external URIs blocked)
 │   └── blender_parity_audit.py          # Headless Blender --disable-autoexec 5dp parity auditor
 ├── README.md
