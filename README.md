@@ -48,7 +48,7 @@ lowpoly-world-blender/
 npx skills add daftAI2026/lowpoly-world-blender
 ```
 
-*(Or copy `this repository` into `~/.agents/this repository` or `.claude/this repository`.)*
+*(Or clone this repo into `~/.agents/skills/lowpoly-world-blender` or `.claude/skills/lowpoly-world-blender`.)*
 
 ### 2. Run the Bundled QA Scripts Directly
 
@@ -76,9 +76,9 @@ Optional flags:
 
 ## Live Showcase & Related Links
 
-- **Interactive 3D Gallery (2,000+ Assets)**: [Lowpoly World Space](https://daftai2026-lowpoly-world.static.hf.space/en/index.html)
+- **Interactive 3D Gallery (2,000 Assets)**: [Lowpoly World Space](https://daftai2026-lowpoly-world.static.hf.space/en/index.html)
 - **Open 3D Dataset (CC BY 4.0)**: [daftAI2026/lowpoly-world-assets](https://huggingface.co/datasets/daftAI2026/lowpoly-world-assets)
-- **Repository**: [daftAI2026/lowpoly-world](https://github.com/daftAI2026/lowpoly-world)
+- **Repository & Asset Consumer Skill**: [daftAI2026/lowpoly-world](https://github.com/daftAI2026/lowpoly-world) — install `npx skills add daftAI2026/lowpoly-world` if you want your agent to search, download, and place the existing 2,000 models in Three.js, R3F, Godot, Unity, or Blender.
 
 ## License
 

@@ -48,7 +48,7 @@ lowpoly-world-blender/
 npx skills add daftAI2026/lowpoly-world-blender
 ```
 
-（也可直接复制 本仓库到 `~/.agents/this repository` 或项目 `.claude/this repository`。）
+（也可直接克隆本仓库到 `~/.agents/skills/lowpoly-world-blender` 或项目 `.claude/skills/lowpoly-world-blender`。）
 
 ### 2. 直接运行内置质检脚本
 
@@ -76,9 +76,9 @@ blender --background --factory-startup --disable-autoexec \
 
 ## 实拍案例库与相关链接
 
-- **3D 在线展厅（2,000+ 开源资产）**：[Lowpoly World（Hugging Face Space）](https://daftai2026-lowpoly-world.static.hf.space/zh/index.html)
+- **3D 在线展厅（2,000 件开源资产）**：[Lowpoly World（Hugging Face Space）](https://daftai2026-lowpoly-world.static.hf.space/zh/index.html)
 - **开源 3D 数据集（CC BY 4.0）**：[daftAI2026/lowpoly-world-assets](https://huggingface.co/datasets/daftAI2026/lowpoly-world-assets)
-- **GitHub 仓库**：[daftAI2026/lowpoly-world](https://github.com/daftAI2026/lowpoly-world)
+- **GitHub 主仓与消费端 Skill**：[daftAI2026/lowpoly-world](https://github.com/daftAI2026/lowpoly-world) —— 如果你想让 AI Agent 直接检索、下载并把现成 2,000 个低模摆进 Three.js / R3F / Godot / Unity / Blender，可安装 `npx skills add daftAI2026/lowpoly-world`。
 
 ## 许可协议
 
